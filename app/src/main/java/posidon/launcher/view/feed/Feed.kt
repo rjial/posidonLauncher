@@ -6,6 +6,7 @@ import android.content.Intent
 import android.graphics.PorterDuff
 import android.util.AttributeSet
 import android.view.Gravity
+import android.view.GestureDetector
 import android.view.MotionEvent
 import android.view.ScaleGestureDetector
 import android.view.View
@@ -83,8 +84,16 @@ class Feed : FrameLayout {
     }
 
     private val scaleGestureDetector = ScaleGestureDetector(context, Gestures.PinchListener)
+    /**
+     * NestedScrollView doesn't handle long presses, so without this
+     * they'd do nothing in the empty space below the feed's content
+     */
+    private val longPressDetector = GestureDetector(context, object : GestureDetector.SimpleOnGestureListener() {
+        override fun onLongPress(e: MotionEvent) { Gestures.onLongPress(this@Feed) }
+    })
     private fun onScrollTouch(v: View?, event: MotionEvent) = if (hasWindowFocus()) {
         scaleGestureDetector.onTouchEvent(event)
+        longPressDetector.onTouchEvent(event)
         false
     } else true
 
