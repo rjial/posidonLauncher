@@ -121,6 +121,11 @@
                 android:text="@string/settings_title_gestures" />
             <TextView
                 style="@style/customcategory"
+                android:drawableStart="@drawable/custom_lock"
+                android:onClick="openAppLock"
+                android:text="@string/app_lock" />
+            <TextView
+                style="@style/customcategory"
                 android:drawableStart="@drawable/custom_other"
                 android:onClick="openOther"
                 android:text="@string/settings_title_other" />

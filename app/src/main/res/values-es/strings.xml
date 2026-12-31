@@ -292,4 +292,33 @@
         <item>Centro</item>
         <item>Derecha</item>
     </array>
+
+    <string name="app_lock">Bloqueo de apps</string>
+    <string name="app_lock_method">Tipo de bloqueo</string>
+    <string name="app_lock_off">Desactivado</string>
+    <string name="app_lock_pin">PIN</string>
+    <string name="app_lock_pattern">Patrón</string>
+    <string name="app_lock_system">Huella / bloqueo de pantalla</string>
+    <string name="app_lock_change">Cambiar PIN o patrón</string>
+    <string name="app_lock_locked_apps">Apps bloqueadas</string>
+    <string name="app_lock_allow_fingerprint">Permitir también la huella</string>
+    <string name="app_lock_use_fingerprint">Usar huella</string>
+    <string name="app_lock_use_pin">Usar PIN</string>
+    <string name="app_lock_use_pattern">Usar patrón</string>
+    <string name="app_lock_unlock">Desbloquear</string>
+    <string name="app_lock_enter_pin">Introduce tu PIN</string>
+    <string name="app_lock_enter_pattern">Dibuja tu patrón</string>
+    <string name="app_lock_new_pin">Elige un PIN</string>
+    <string name="app_lock_new_pattern">Dibuja un patrón nuevo</string>
+    <string name="app_lock_confirm_pin">Introduce el PIN otra vez</string>
+    <string name="app_lock_confirm_pattern">Dibuja el patrón otra vez</string>
+    <string name="app_lock_pin_too_short">Usa al menos 4 dígitos</string>
+    <string name="app_lock_pattern_too_short">Conecta al menos 4 puntos</string>
+    <string name="app_lock_no_match">No coinciden, empieza de nuevo</string>
+    <string name="app_lock_wrong">Incorrecto, inténtalo de nuevo</string>
+    <string name="app_lock_wait">Demasiados intentos. Inténtalo de nuevo en %1$d s</string>
+    <string name="app_lock_no_system_lock">Primero configura un bloqueo de pantalla en los ajustes del sistema</string>
+    <string name="app_lock_content_hidden">Contenido oculto</string>
+    <string name="app_lock_delete">Borrar</string>
+    <string name="app_lock_explanation">Las apps bloqueadas piden autenticación al abrirlas desde este launcher. Aún se pueden abrir desde la pantalla de recientes, las notificaciones del sistema y otras apps. Si olvidas tu PIN o patrón, la única forma de quitarlo es borrar los datos del launcher.</string>
 </resources>

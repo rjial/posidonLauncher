@@ -297,4 +297,33 @@
         <item>Right</item>
         <item>Bottom</item>
     </array>
+
+    <string name="app_lock">App lock</string>
+    <string name="app_lock_method">Lock type</string>
+    <string name="app_lock_off">Off</string>
+    <string name="app_lock_pin">PIN</string>
+    <string name="app_lock_pattern">Pattern</string>
+    <string name="app_lock_system">Fingerprint / screen lock</string>
+    <string name="app_lock_change">Change PIN or pattern</string>
+    <string name="app_lock_locked_apps">Locked apps</string>
+    <string name="app_lock_allow_fingerprint">Also allow fingerprint</string>
+    <string name="app_lock_use_fingerprint">Use fingerprint</string>
+    <string name="app_lock_use_pin">Use PIN</string>
+    <string name="app_lock_use_pattern">Use pattern</string>
+    <string name="app_lock_unlock">Unlock</string>
+    <string name="app_lock_enter_pin">Enter your PIN</string>
+    <string name="app_lock_enter_pattern">Draw your pattern</string>
+    <string name="app_lock_new_pin">Choose a PIN</string>
+    <string name="app_lock_new_pattern">Draw a new pattern</string>
+    <string name="app_lock_confirm_pin">Enter the PIN again</string>
+    <string name="app_lock_confirm_pattern">Draw the pattern again</string>
+    <string name="app_lock_pin_too_short">Use at least 4 digits</string>
+    <string name="app_lock_pattern_too_short">Connect at least 4 dots</string>
+    <string name="app_lock_no_match">They don\'t match, start again</string>
+    <string name="app_lock_wrong">Wrong, try again</string>
+    <string name="app_lock_wait">Too many attempts. Try again in %1$d s</string>
+    <string name="app_lock_no_system_lock">Set up a screen lock in the system settings first</string>
+    <string name="app_lock_content_hidden">Content hidden</string>
+    <string name="app_lock_delete">Delete</string>
+    <string name="app_lock_explanation">Locked apps ask for authentication when they\'re opened from this launcher. They can still be opened from the recents screen, system notifications and other apps. If you forget your PIN or pattern, the only way to remove it is clearing the launcher\'s data.</string>
 </resources>

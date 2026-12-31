@@ -164,6 +164,15 @@
             <TextView
                 style="@style/customcategory"
                 android:layout_weight="1"
+                android:drawableTop="@drawable/custom_lock"
+                android:gravity="center_horizontal"
+                android:onClick="openAppLock"
+                android:text="@string/app_lock"
+                android:padding="12dp"
+                android:paddingStart="12dp"/>
+            <TextView
+                style="@style/customcategory"
+                android:layout_weight="1"
                 android:drawableTop="@drawable/custom_other"
                 android:gravity="center_horizontal"
                 android:onClick="openOther"

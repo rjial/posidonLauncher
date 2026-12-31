@@ -3,6 +3,9 @@ package posidon.launcher.feed.notifications
 import android.app.Notification
 import android.app.PendingIntent
 import android.graphics.drawable.Drawable
+import android.os.UserHandle
+import posidon.launcher.applock.AppLock
+import posidon.launcher.tools.Tools
 import posidon.launcher.tools.sendAllowingActivityStart
 
 class NotificationItem(
@@ -19,8 +22,10 @@ class NotificationItem(
     val max: Int,
     val autoCancel: Boolean,
     val postTime: Long,
+    private val packageName: String,
+    private val user: UserHandle,
 ) {
-    fun open() {
+    fun open() = AppLock.guard(Tools.appContext!!, packageName, user) {
         try {
             contentIntent?.sendAllowingActivityStart()
             if (autoCancel) cancel()

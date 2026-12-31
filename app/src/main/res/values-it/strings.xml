@@ -292,4 +292,33 @@
         <item>Center</item>
         <item>Right</item>
     </array>
+
+    <string name="app_lock">Blocco app</string>
+    <string name="app_lock_method">Tipo di blocco</string>
+    <string name="app_lock_off">Disattivato</string>
+    <string name="app_lock_pin">PIN</string>
+    <string name="app_lock_pattern">Sequenza</string>
+    <string name="app_lock_system">Impronta / blocco schermo</string>
+    <string name="app_lock_change">Cambia PIN o sequenza</string>
+    <string name="app_lock_locked_apps">App bloccate</string>
+    <string name="app_lock_allow_fingerprint">Consenti anche l\'impronta</string>
+    <string name="app_lock_use_fingerprint">Usa impronta</string>
+    <string name="app_lock_use_pin">Usa PIN</string>
+    <string name="app_lock_use_pattern">Usa sequenza</string>
+    <string name="app_lock_unlock">Sblocca</string>
+    <string name="app_lock_enter_pin">Inserisci il PIN</string>
+    <string name="app_lock_enter_pattern">Disegna la sequenza</string>
+    <string name="app_lock_new_pin">Scegli un PIN</string>
+    <string name="app_lock_new_pattern">Disegna una nuova sequenza</string>
+    <string name="app_lock_confirm_pin">Inserisci di nuovo il PIN</string>
+    <string name="app_lock_confirm_pattern">Disegna di nuovo la sequenza</string>
+    <string name="app_lock_pin_too_short">Usa almeno 4 cifre</string>
+    <string name="app_lock_pattern_too_short">Collega almeno 4 punti</string>
+    <string name="app_lock_no_match">Non corrispondono, ricomincia</string>
+    <string name="app_lock_wrong">Errato, riprova</string>
+    <string name="app_lock_wait">Troppi tentativi. Riprova tra %1$d s</string>
+    <string name="app_lock_no_system_lock">Prima imposta un blocco schermo nelle impostazioni di sistema</string>
+    <string name="app_lock_content_hidden">Contenuto nascosto</string>
+    <string name="app_lock_delete">Elimina</string>
+    <string name="app_lock_explanation">Le app bloccate chiedono l\'autenticazione quando vengono aperte da questo launcher. Possono ancora essere aperte dalle app recenti, dalle notifiche di sistema e da altre app. Se dimentichi il PIN o la sequenza, l\'unico modo per rimuoverli è cancellare i dati del launcher.</string>
 </resources>

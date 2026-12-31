@@ -48,6 +48,7 @@ class Customizations : AppCompatActivity() {
     fun openFolders (v: View) = startActivity(Intent(this, CustomFolders       ::class.java))
     fun openTheme   (v: View) = startActivity(Intent(this, CustomTheme         ::class.java))
     fun openGestures(v: View) = startActivity(Intent(this, CustomGestures      ::class.java))
+    fun openAppLock (v: View) = startActivity(Intent(this, CustomAppLock       ::class.java))
     fun openOther   (v: View) = startActivity(Intent(this, CustomOther         ::class.java))
     fun openDev     (v: View) = startActivity(Intent(this, CustomDev           ::class.java))
     fun openAbout   (v: View) = startActivity(Intent(this, About               ::class.java))

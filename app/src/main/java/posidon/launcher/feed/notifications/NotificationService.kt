@@ -20,9 +20,11 @@ import posidon.android.conveniencelib.Graphics
 import posidon.android.conveniencelib.toBitmap
 import posidon.launcher.Global
 import posidon.launcher.Home
+import posidon.launcher.applock.AppLock
 import posidon.launcher.items.App
 import posidon.launcher.storage.Settings
 import posidon.launcher.tools.Tools
+import posidon.launcher.tools.sendAllowingActivityStart
 import java.lang.ref.WeakReference
 import java.util.*
 import java.util.concurrent.atomic.AtomicBoolean
@@ -262,7 +264,11 @@ class NotificationService : NotificationListenerService() {
                 val def = Settings["notificationbgcolor", -0x1]
                 val color = it?.getDominantColor(def) ?: def
                 Home.instance.feed.musicCard?.visibility = View.VISIBLE
-                Home.instance.feed.musicCard?.updateTrack(color, title, subtitle, icon, notification.notification.contentIntent)
+                Home.instance.feed.musicCard?.updateTrack(color, title, subtitle, icon) {
+                    AppLock.guard(context, notification.packageName, notification.user) {
+                        notification.notification.contentIntent?.sendAllowingActivityStart()
+                    }
+                }
             }
         }
 

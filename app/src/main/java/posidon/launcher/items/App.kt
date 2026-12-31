@@ -25,6 +25,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import posidon.launcher.Global
 import posidon.launcher.Home
 import posidon.launcher.R
+import posidon.launcher.applock.AppLock
 import posidon.launcher.items.users.customAppIcon.CustomAppIcon
 import posidon.launcher.storage.Settings
 import posidon.launcher.tools.Tools
@@ -59,7 +60,7 @@ class App(
     override var notificationCount = 0
 
     override fun open(context: Context, view: View, dockI: Int) = open(context, view)
-    inline fun open(context: Context, view: View?) {
+    fun open(context: Context, view: View?) = AppLock.guard(context, packageName, userHandle) {
         try {
             val intent = Intent(Intent.ACTION_MAIN)
             intent.component = ComponentName(packageName, name)

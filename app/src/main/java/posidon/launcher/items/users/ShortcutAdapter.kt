@@ -11,6 +11,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import posidon.launcher.R
+import posidon.launcher.applock.AppLock
 import posidon.launcher.items.users.ShortcutAdapter.ShortcutViewHolder
 
 class ShortcutAdapter(
@@ -34,7 +35,10 @@ class ShortcutAdapter(
         holder.view.findViewById<ImageView>(R.id.iconimg).setImageDrawable(launcherApps.getShortcutIconDrawable(shortcuts[position], context.resources.displayMetrics.densityDpi))
         holder.view.setOnClickListener {
             ItemLongPress.currentPopup?.dismiss()
-            launcherApps.startShortcut(shortcuts[position], null, ActivityOptions.makeCustomAnimation(context, R.anim.appopen, R.anim.home_exit).toBundle())
+            val shortcut = shortcuts[position]
+            AppLock.guard(context, shortcut.`package`, shortcut.userHandle) {
+                launcherApps.startShortcut(shortcut, null, ActivityOptions.makeCustomAnimation(context, R.anim.appopen, R.anim.home_exit).toBundle())
+            }
         }
     }
 

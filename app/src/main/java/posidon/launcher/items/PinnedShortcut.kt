@@ -9,6 +9,7 @@ import android.graphics.drawable.Drawable
 import android.os.Process
 import android.view.View
 import posidon.launcher.R
+import posidon.launcher.applock.AppLock
 import posidon.launcher.storage.Settings
 import posidon.launcher.tools.Tools
 
@@ -57,7 +58,7 @@ class PinnedShortcut : LauncherItem {
 
     override fun toString() = "shortcut:$packageName/$id"
 
-    override fun open(context: Context, view: View, dockI: Int) {
+    override fun open(context: Context, view: View, dockI: Int) = AppLock.guard(context, packageName, Process.myUserHandle()) {
         try {
             (context.getSystemService(Context.LAUNCHER_APPS_SERVICE) as LauncherApps).getShortcuts(LauncherApps.ShortcutQuery()
                 .setQueryFlags(

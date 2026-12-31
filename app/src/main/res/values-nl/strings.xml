@@ -292,4 +292,33 @@
         <item>Center</item>
         <item>Right</item>
     </array>
+
+    <string name="app_lock">App-vergrendeling</string>
+    <string name="app_lock_method">Type vergrendeling</string>
+    <string name="app_lock_off">Uit</string>
+    <string name="app_lock_pin">Pincode</string>
+    <string name="app_lock_pattern">Patroon</string>
+    <string name="app_lock_system">Vingerafdruk / schermvergrendeling</string>
+    <string name="app_lock_change">Pincode of patroon wijzigen</string>
+    <string name="app_lock_locked_apps">Vergrendelde apps</string>
+    <string name="app_lock_allow_fingerprint">Ook vingerafdruk toestaan</string>
+    <string name="app_lock_use_fingerprint">Vingerafdruk gebruiken</string>
+    <string name="app_lock_use_pin">Pincode gebruiken</string>
+    <string name="app_lock_use_pattern">Patroon gebruiken</string>
+    <string name="app_lock_unlock">Ontgrendelen</string>
+    <string name="app_lock_enter_pin">Voer je pincode in</string>
+    <string name="app_lock_enter_pattern">Teken je patroon</string>
+    <string name="app_lock_new_pin">Kies een pincode</string>
+    <string name="app_lock_new_pattern">Teken een nieuw patroon</string>
+    <string name="app_lock_confirm_pin">Voer de pincode opnieuw in</string>
+    <string name="app_lock_confirm_pattern">Teken het patroon opnieuw</string>
+    <string name="app_lock_pin_too_short">Gebruik minstens 4 cijfers</string>
+    <string name="app_lock_pattern_too_short">Verbind minstens 4 punten</string>
+    <string name="app_lock_no_match">Ze komen niet overeen, begin opnieuw</string>
+    <string name="app_lock_wrong">Onjuist, probeer het opnieuw</string>
+    <string name="app_lock_wait">Te veel pogingen. Probeer het over %1$d s opnieuw</string>
+    <string name="app_lock_no_system_lock">Stel eerst een schermvergrendeling in via de systeeminstellingen</string>
+    <string name="app_lock_content_hidden">Inhoud verborgen</string>
+    <string name="app_lock_delete">Verwijderen</string>
+    <string name="app_lock_explanation">Vergrendelde apps vragen om verificatie wanneer ze vanuit deze launcher worden geopend. Ze kunnen nog steeds worden geopend via recente apps, systeemmeldingen en andere apps. Als je je pincode of patroon vergeet, kun je die alleen verwijderen door de gegevens van de launcher te wissen.</string>
 </resources>

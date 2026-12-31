@@ -1,7 +1,6 @@
 package posidon.launcher.view.feed
 
 import android.app.Activity
-import android.app.PendingIntent
 import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Typeface
@@ -25,7 +24,6 @@ import posidon.android.conveniencelib.Device
 import posidon.android.conveniencelib.dp
 import posidon.launcher.R
 import posidon.launcher.storage.Settings
-import posidon.launcher.tools.sendAllowingActivityStart
 
 class MusicCard : CardView, FeedSection {
 
@@ -141,9 +139,9 @@ class MusicCard : CardView, FeedSection {
         radius = dp(Settings["feed:card_radius", 15])
     }
 
-    fun updateTrack(color: Int, title: CharSequence?, subtitle: CharSequence?, icon: Drawable, contentIntent: PendingIntent?) {
+    fun updateTrack(color: Int, title: CharSequence?, subtitle: CharSequence?, icon: Drawable, onClick: () -> Unit) {
         setOnClickListener {
-            contentIntent?.sendAllowingActivityStart()
+            onClick()
         }
         musicCardImage.setImageDrawable(icon)
         musicCardTrackTitle.apply {

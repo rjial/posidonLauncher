@@ -293,4 +293,33 @@
         <item>Центр</item>
         <item>Право</item>
     </array>
+
+    <string name="app_lock">Блокировка приложений</string>
+    <string name="app_lock_method">Тип блокировки</string>
+    <string name="app_lock_off">Выключена</string>
+    <string name="app_lock_pin">PIN-код</string>
+    <string name="app_lock_pattern">Графический ключ</string>
+    <string name="app_lock_system">Отпечаток / блокировка экрана</string>
+    <string name="app_lock_change">Изменить PIN-код или ключ</string>
+    <string name="app_lock_locked_apps">Заблокированные приложения</string>
+    <string name="app_lock_allow_fingerprint">Также разрешить отпечаток</string>
+    <string name="app_lock_use_fingerprint">Использовать отпечаток</string>
+    <string name="app_lock_use_pin">Использовать PIN-код</string>
+    <string name="app_lock_use_pattern">Использовать ключ</string>
+    <string name="app_lock_unlock">Разблокировать</string>
+    <string name="app_lock_enter_pin">Введите PIN-код</string>
+    <string name="app_lock_enter_pattern">Нарисуйте графический ключ</string>
+    <string name="app_lock_new_pin">Придумайте PIN-код</string>
+    <string name="app_lock_new_pattern">Нарисуйте новый ключ</string>
+    <string name="app_lock_confirm_pin">Введите PIN-код ещё раз</string>
+    <string name="app_lock_confirm_pattern">Нарисуйте ключ ещё раз</string>
+    <string name="app_lock_pin_too_short">Используйте не менее 4 цифр</string>
+    <string name="app_lock_pattern_too_short">Соедините не менее 4 точек</string>
+    <string name="app_lock_no_match">Не совпадает, начните заново</string>
+    <string name="app_lock_wrong">Неверно, попробуйте ещё раз</string>
+    <string name="app_lock_wait">Слишком много попыток. Повторите через %1$d с</string>
+    <string name="app_lock_no_system_lock">Сначала настройте блокировку экрана в настройках системы</string>
+    <string name="app_lock_content_hidden">Содержимое скрыто</string>
+    <string name="app_lock_delete">Удалить</string>
+    <string name="app_lock_explanation">Заблокированные приложения запрашивают подтверждение при открытии из этого лаунчера. Их всё ещё можно открыть из недавних приложений, системных уведомлений и других приложений. Если вы забудете PIN-код или ключ, убрать его можно только очисткой данных лаунчера.</string>
 </resources>

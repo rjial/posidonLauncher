@@ -10,4 +10,11 @@
     <string name="sajid_shaik">Sajid Shaik</string>
 
     <string name="opml">OPML</string>
+
+    <string-array name="appLockMethods" translatable="false">
+        <item>@string/app_lock_off</item>
+        <item>@string/app_lock_pin</item>
+        <item>@string/app_lock_pattern</item>
+        <item>@string/app_lock_system</item>
+    </string-array>
 </resources>

@@ -11,6 +11,8 @@ import android.os.Bundle
 import android.service.notification.StatusBarNotification
 import posidon.android.conveniencelib.Graphics
 import posidon.launcher.Home
+import posidon.launcher.R
+import posidon.launcher.applock.AppLock
 import posidon.launcher.storage.Settings
 
 object NotificationCreator {
@@ -86,9 +88,15 @@ object NotificationCreator {
             title = text
             text = null
         }
+        // Notifications of locked apps are shown, but without giving away what's in them
+        val isLocked = AppLock.isLocked(context, notification.packageName, notification.user)
+        if (isLocked) {
+            title = null
+            text = context.getString(R.string.app_lock_content_hidden)
+        }
         val color = getColor(notification)
         val isSummary = notification.notification.flags and Notification.FLAG_GROUP_SUMMARY != 0
-        val icon = (if (isSummary) null else getLargeIcon(context, notification)) ?: getSmallIcon(context, notification)?.apply {
+        val icon = (if (isSummary || isLocked) null else getLargeIcon(context, notification)) ?: getSmallIcon(context, notification)?.apply {
             Graphics.tryAnimate(Home.instance, this)
             val colorList = ColorStateList.valueOf(
                 if (
@@ -108,7 +116,7 @@ object NotificationCreator {
 
         val autoCancel = notification.notification.flags and Notification.FLAG_AUTO_CANCEL != 0
 
-        val bigPic = getBigImage(context, extras)
+        val bigPic = if (isLocked) null else getBigImage(context, extras)
 
         return NotificationItem(
             title = title,
@@ -117,13 +125,15 @@ object NotificationCreator {
             isSummary = isSummary,
             bigPic = bigPic,
             icon = icon,
-            actions = notification.notification.actions,
+            actions = if (isLocked) null else notification.notification.actions,
             contentIntent = notification.notification.contentIntent,
             key = notification.key,
             progress = if (intermediate) -2 else progress,
             max = if (intermediate) 0 else maxProgress,
             autoCancel = autoCancel,
             postTime = notification.postTime,
+            packageName = notification.packageName,
+            user = notification.user,
         )
     }
 }
