@@ -46,6 +46,15 @@ class NotificationService : NotificationListenerService() {
         }
     }
 
+    override fun onCreate() {
+        super.onCreate()
+        // The system can start this service and send notifications before Home gets opened
+        Settings.init(applicationContext)
+        if (Tools.appContext == null) {
+            Tools.appContextReference = WeakReference(applicationContext)
+        }
+    }
+
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         Settings.init(applicationContext)
         instance = this
