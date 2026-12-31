@@ -70,6 +70,14 @@
                     app:label="@string/background"
                     app:key="dock:background_color"
                     app:def="#be080808"/>
+                <posidon.launcher.view.setting.NumberBarSettingView
+                    style="@style/settingsEntry"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:label="@string/transparency"
+                    app:key="dock:background_transparency"
+                    app:def="0"
+                    app:max="100"/>
                 <posidon.launcher.view.setting.SpinnerSettingView
                     style="@style/settingsEntry"
                     android:layout_width="match_parent"

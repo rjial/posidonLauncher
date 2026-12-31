@@ -62,6 +62,7 @@
     <string name="setting_hide_until_user_scrolls">Verbergen tot je begint met scrollen</string>
     <string name="corner_radius">Hoekstraal</string>
     <string name="background">Achtergrond</string>
+    <string name="transparency">Transparantie</string>
     <string name="text_color">Tekstkleur</string>
     <string name="images">Afbeeldingen</string>
     <string name="title_color">Titelkleur</string>

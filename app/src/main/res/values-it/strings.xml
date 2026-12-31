@@ -62,6 +62,7 @@
     <string name="setting_hide_until_user_scrolls">Nascondi fino a quando l\'utente scorre</string>
     <string name="corner_radius">Raggio angolo</string>
     <string name="background">Sfondo</string>
+    <string name="transparency">Trasparenza</string>
     <string name="text_color">Colore testo</string>
     <string name="images">Immagini</string>
     <string name="title_color">Colore titolo</string>

@@ -217,7 +217,7 @@ class DrawerView : FrameLayout {
                 }
                 ItemLongPress.currentPopup?.dismiss()
                 things[0] = if (Tools.canBlurDrawer) Settings["blurLayers", 1] else 0
-                things[1] = Settings["dock:background_color", 0xbe080808.toInt()]
+                things[1] = dock.getBackgroundColor()
                 things[2] = Settings["dock:background_type", 1]
                 things[3] = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) min(
                     rootWindowInsets.getRoundedCorner(RoundedCorner.POSITION_TOP_LEFT)?.radius ?: 0,
@@ -277,7 +277,7 @@ class DrawerView : FrameLayout {
                     val scrollbarPosition = Settings["drawer:scrollbar:position", 1]
                     if (scrollbarPosition == 2) scrollBar.translationY = scrollBar.height.toFloat() * -slideOffset
                     if (!Settings["feed:show_behind_dock", false]) {
-                        (home.feed.layoutParams as MarginLayoutParams).bottomMargin = ((1 + slideOffset) * (dock.dockHeight + Tools.navbarHeight + context.dp((Settings["dockbottompadding", 10] - 18)))).toInt()
+                        (home.feed.layoutParams as MarginLayoutParams).bottomMargin = ((1 + slideOffset) * (dock.dockHeight + Tools.navbarHeight + context.dp(Settings["dockbottompadding", 10] - dock.getFeedOverlap()))).toInt()
                         home.feed.requestLayout()
                     }
                 }

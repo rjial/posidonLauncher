@@ -62,6 +62,7 @@
     <string name="setting_hide_until_user_scrolls">Скрыть, пока пользователь не прокрутит</string>
     <string name="corner_radius">Радиус углов</string>
     <string name="background">Фон</string>
+    <string name="transparency">Прозрачность</string>
     <string name="text_color">Цвет текста</string>
     <string name="images">Изображения</string>
     <string name="title_color">Цвет заголовка</string>

@@ -61,6 +61,7 @@
     <string name="setting_hide_until_user_scrolls">Hide until user scrolls</string>
     <string name="corner_radius">Corner radius</string>
     <string name="background">Background</string>
+    <string name="transparency">Transparency</string>
     <string name="text_color">Text color</string>
     <string name="images">Images</string>
     <string name="title_color">Title color</string>

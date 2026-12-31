@@ -46,7 +46,7 @@ class DockView : LinearLayout {
             leftMargin = m
             rightMargin = m
         }
-        val bgColor = Settings["dock:background_color", 0xbe080808.toInt()]
+        val bgColor = getBackgroundColor()
         when (Settings["dock:background_type", 1]) {
             1 -> {
                 containerContainer.background = null
@@ -100,6 +100,25 @@ class DockView : LinearLayout {
             shape = RoundRectShape(floatArrayOf(r, r, r, r, r, r, r, r), null, null)
             paint.color = Settings["docksearchcolor", -0x22000001]
         }
+    }
+
+    /**
+     * The transparency setting is separate from the color, so that it also works
+     * when the color is controlled by the Material You theme
+     */
+    fun getBackgroundColor(): Int {
+        val color = Settings["dock:background_color", 0xbe080808.toInt()]
+        val alpha = (color ushr 24) * (100 - Settings["dock:background_transparency", 0]) / 100
+        return color and 0x00ffffff or (alpha shl 24)
+    }
+
+    /**
+     * How far (in dp) the feed goes under the top of the dock.
+     * It'd be visible through a transparent dock, so then it ends right above it
+     */
+    fun getFeedOverlap(): Int {
+        val isTransparent = Settings["dock:background_transparency", 0] != 0 || getBackgroundColor() ushr 24 == 0
+        return if (isTransparent) 0 else 18
     }
 
     constructor(c: Context) : super(c)
@@ -265,7 +284,7 @@ class DockView : LinearLayout {
             desktopContent.setPadding(0, dp(12).toInt(), 0, (dockHeight + Tools.navbarHeight + dp(Settings["dockbottompadding", 10])).toInt())
         } else {
             (feed.layoutParams as MarginLayoutParams).run {
-                bottomMargin = dockHeight + Tools.navbarHeight + dp((Settings["dockbottompadding", 10] - 18)).toInt()
+                bottomMargin = dockHeight + Tools.navbarHeight + dp(Settings["dockbottompadding", 10] - getFeedOverlap()).toInt()
             }
             desktopContent.setPadding(0, dp(12).toInt(), 0, dp(24).toInt())
         }
