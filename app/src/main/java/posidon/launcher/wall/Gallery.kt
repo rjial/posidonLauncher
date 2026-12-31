@@ -1,11 +1,9 @@
 package posidon.launcher.wall
 
-import android.Manifest
 import android.app.Activity
 import android.app.ActivityOptions
 import android.app.WallpaperManager
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Build
@@ -52,8 +50,7 @@ class Gallery : AppCompatActivity() {
         findViewById<View>(R.id.toolbar).layoutParams.height = toolbarHeight
         findViewById<View>(R.id.gallery).setPadding(gridsidepadding, getStatusBarHeight() + dp(4).toInt(), gridsidepadding, toolbarHeight + dp(20).toInt())
         findViewById<View>(R.id.pickwallbtn).setOnClickListener {
-            if (checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) pickFile()
-            else requestPermissions(arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE), 2)
+            pickFile()
         }
         findViewById<View>(R.id.colorwallbtn).setOnClickListener {
             pickColorNoAlpha(this, 0) {
@@ -110,6 +107,7 @@ class Gallery : AppCompatActivity() {
                                             }
                                             currentWall.url = dir
                                         }
+                                        Wall.Type.Varied -> {}
                                     }
                                 }
                             }
@@ -140,13 +138,6 @@ class Gallery : AppCompatActivity() {
     }
 
     private fun pickFile() = ExternalStorage.pickFile(this, "image/*")
-
-    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
-        if (requestCode == 2 && grantResults.isNotEmpty() &&
-            grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-            pickFile()
-        }
-    }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         if (resultCode == Activity.RESULT_OK) {

@@ -22,6 +22,7 @@ import posidon.launcher.feed.notifications.NotificationItem
 import posidon.launcher.feed.notifications.NotificationService
 import posidon.launcher.storage.Settings
 import posidon.launcher.tools.Gestures
+import posidon.launcher.tools.sendAllowingActivityStart
 import posidon.launcher.view.SwipeableLayout
 import posidon.launcher.view.feed.notifications.viewHolders.NotificationViewHolder
 
@@ -197,7 +198,7 @@ class NotificationAdapter : RecyclerView.Adapter<NotificationViewHolder>() {
                                                 }
                                                 val inputs = actualInputs.toArray(arrayOfNulls<RemoteInput>(actualInputs.size))
                                                 RemoteInput.addResultsToIntent(inputs, intent, bundle)
-                                                action.actionIntent.send(context, 0, intent)
+                                                action.actionIntent.sendAllowingActivityStart(context, intent)
                                                 textArea.text.clear()
                                                 this@lin.visibility = View.GONE
                                                 v1.findViewById<View>(R.id.bottomSeparator).visibility = View.GONE
@@ -205,7 +206,7 @@ class NotificationAdapter : RecyclerView.Adapter<NotificationViewHolder>() {
                                         }
                                     }
                                 } else {
-                                    action.actionIntent.send()
+                                    action.actionIntent.sendAllowingActivityStart()
                                 }
                             }
                             catch (e: Exception) { e.printStackTrace() }

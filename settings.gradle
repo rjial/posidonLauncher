@@ -1,1 +1,4 @@
 include ':app'
+include ':libs:convenienceLib'
+include ':libs:launcherUtils'
+include ':libs:loader'

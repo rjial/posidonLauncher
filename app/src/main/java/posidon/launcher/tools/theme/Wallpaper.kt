@@ -30,7 +30,7 @@ object Wallpaper {
 
     fun blurredWall(radius: Float): Bitmap? {
         try {
-            @SuppressLint("MissingPermission") var bitmap: Bitmap = WallpaperManager.getInstance(Tools.appContext).peekFastDrawable().toBitmap()
+            @SuppressLint("MissingPermission") var bitmap: Bitmap = WallpaperManager.getInstance(Tools.appContext).peekFastDrawable()?.toBitmap() ?: return null
             val displayWidth = Device.screenWidth(Tools.appContext!!)
             val displayHeight = Device.screenHeight(Tools.appContext!!) + Tools.navbarHeight
             when {

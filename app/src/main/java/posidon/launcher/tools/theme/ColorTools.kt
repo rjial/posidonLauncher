@@ -1,12 +1,12 @@
 package posidon.launcher.tools.theme
 
-import android.Manifest
+import android.annotation.SuppressLint
 import android.app.WallpaperManager
 import android.content.Context
-import android.content.pm.PackageManager
 import android.content.res.ColorStateList
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
+import android.os.Build
 import android.text.Editable
 import android.text.InputFilter
 import android.text.InputFilter.LengthFilter
@@ -16,7 +16,6 @@ import android.view.ViewGroup
 import android.widget.*
 import android.widget.SeekBar.OnSeekBarChangeListener
 import androidx.annotation.ColorInt
-import androidx.core.app.ActivityCompat
 import androidx.palette.graphics.Palette
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.bottomsheet.BottomSheetDialog
@@ -289,9 +288,11 @@ object ColorTools {
         d.show()
     }
 
+    @SuppressLint("MissingPermission") // checked by Tools.canReadWallpaper
     fun getWallpaperColors(context: Context) = ArrayList<Int>().apply {
-        if (ActivityCompat.checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) {
-            val palette = Palette.from(WallpaperManager.getInstance(context).fastDrawable.toBitmap()).generate()
+        if (Tools.canReadWallpaper) {
+            val wallpaper = WallpaperManager.getInstance(context).fastDrawable ?: return@apply
+            val palette = Palette.from(wallpaper.toBitmap()).generate()
             add(palette.getDominantColor(0xff1155ff.toInt()))
             add(palette.getDarkVibrantColor(0xff1155ff.toInt()))
             add(palette.getVibrantColor(0xff1155ff.toInt()))
@@ -299,6 +300,12 @@ object ColorTools {
             add(palette.getMutedColor(0xff1155ff.toInt()))
             add(palette.getDarkMutedColor(0xff1155ff.toInt()))
             add(palette.getLightVibrantColor(0xff1155ff.toInt()))
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            WallpaperManager.getInstance(context).getWallpaperColors(WallpaperManager.FLAG_SYSTEM)?.let {
+                add(it.primaryColor.toArgb())
+                it.secondaryColor?.let { c -> add(c.toArgb()) }
+                it.tertiaryColor?.let { c -> add(c.toArgb()) }
+            }
         }
     }
 

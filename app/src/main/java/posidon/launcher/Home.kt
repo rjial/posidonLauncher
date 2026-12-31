@@ -13,6 +13,7 @@ import android.view.View.*
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.widget.ImageView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import com.google.android.material.bottomsheet.BottomSheetBehavior.*
 import io.posidon.android.launcherutils.liveWallpaper.Kustom
 import io.posidon.android.launcherutils.liveWallpaper.LiveWallpaper
@@ -105,13 +106,15 @@ class Home : AppCompatActivity() {
         getSystemService(LauncherApps::class.java).registerCallback(AppCallback(drawer::loadApps))
 
         registerReceiver(batteryInfoReceiver, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
-        registerReceiver(
+        ContextCompat.registerReceiver(
+            this,
             appReloader,
             IntentFilter().apply {
                 addAction(Intent.ACTION_MANAGED_PROFILE_AVAILABLE)
                 addAction(Intent.ACTION_MANAGED_PROFILE_UNAVAILABLE)
                 addAction(Intent.ACTION_MANAGED_PROFILE_UNLOCKED)
-            }
+            },
+            ContextCompat.RECEIVER_NOT_EXPORTED
         )
 
         drawer.init(this)
@@ -322,11 +325,11 @@ class Home : AppCompatActivity() {
 
     fun openSearch(v: View) = SearchActivity.open(this)
 
-    override fun onNewIntent(intent: Intent?) {
+    override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        val isActionMain = intent?.action == Intent.ACTION_MAIN
+        val isActionMain = intent.action == Intent.ACTION_MAIN
         if (isActionMain) try {
-            handleGestureContract(intent!!)
+            handleGestureContract(intent)
         } catch (e: Exception) { e.printStackTrace() }
     }
 

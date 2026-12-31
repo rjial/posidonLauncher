@@ -2,7 +2,10 @@ package posidon.launcher.tools
 
 import android.Manifest
 import android.app.Activity
+import android.app.ActivityOptions
 import android.app.Dialog
+import android.app.PendingIntent
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -10,7 +13,10 @@ import android.graphics.Color
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
 import android.media.AudioAttributes
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.os.Environment
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.view.Gravity
@@ -50,8 +56,31 @@ object Tools {
     var appContextReference = WeakReference<Context>(null)
     inline val appContext get() = appContextReference.get()
 
-    inline val canBlurDrawer get() = Settings["drawer:blur", true] && ContextCompat.checkSelfPermission(appContext!!, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
-    inline val canBlurSearch get() = Settings["search:blur", true] && ContextCompat.checkSelfPermission(appContext!!, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
+    /**
+     * Since android 13, reading the wallpaper image requires access to all files
+     */
+    fun hasWallpaperAccess(context: Context) =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) Environment.isExternalStorageManager()
+        else ContextCompat.checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
+
+    val canReadWallpaper get() = hasWallpaperAccess(appContext!!)
+
+    fun requestWallpaperAccess(activity: Activity) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            try {
+                activity.startActivity(Intent(
+                    android.provider.Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
+                    Uri.fromParts("package", activity.packageName, null)
+                ))
+            } catch (e: ActivityNotFoundException) {
+                try { activity.startActivity(Intent(android.provider.Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION)) }
+                catch (e: ActivityNotFoundException) { e.printStackTrace() }
+            }
+        } else activity.requestPermissions(arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE), 0)
+    }
+
+    inline val canBlurDrawer get() = Settings["drawer:blur", true] && canReadWallpaper
+    inline val canBlurSearch get() = Settings["search:blur", true] && canReadWallpaper
 
 	var navbarHeight = 0
 
@@ -200,6 +229,18 @@ inline fun Context.open(action: String, b: Bundle? = null) = startActivity(Inten
 inline fun Context.open(c: Class<*>, b: Bundle? = null) = startActivity(Intent(this, c)
     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_MULTIPLE_TASK), b)
 
+
+/**
+ * Since android 14, the sender has to explicitly allow a pending intent to start activities
+ */
+fun PendingIntent.sendAllowingActivityStart(context: Context? = Tools.appContext, intent: Intent? = null) {
+    val options = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+        ActivityOptions.makeBasic()
+            .setPendingIntentBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED)
+            .toBundle()
+    else null
+    send(context, 0, intent, null, null, null, options)
+}
 
 inline fun Drawable.clone() = constantState?.newDrawable()?.mutate()
 

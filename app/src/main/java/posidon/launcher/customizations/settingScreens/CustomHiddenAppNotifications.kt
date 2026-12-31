@@ -14,8 +14,9 @@ class CustomHiddenAppNotifications : AppTickingActivity() {
         val pm = packageManager
         val pacslist = pm.getInstalledPackages(0)
         for (i in pacslist.indices) {
-            apps.add(App(pacslist[i].packageName, pacslist[i].activities?.firstOrNull()?.name ?: "", label = pacslist[i].applicationInfo.loadLabel(pm).toString()).apply {
-                icon = pacslist[i].applicationInfo.loadIcon(pm)
+            val appInfo = pacslist[i].applicationInfo ?: continue
+            apps.add(App(pacslist[i].packageName, pacslist[i].activities?.firstOrNull()?.name ?: "", label = appInfo.loadLabel(pm).toString()).apply {
+                icon = appInfo.loadIcon(pm)
                 icon = Icons.generateAdaptiveIcon(icon!!)
                 icon = Icons.applyInsets(icon!!)
             })

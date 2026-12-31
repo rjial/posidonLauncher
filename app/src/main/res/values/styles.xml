@@ -1,6 +1,7 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
 
     <style name="hometheme" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowOptOutEdgeToEdgeEnforcement" tools:targetApi="35">true</item>
         <item name="android:windowShowWallpaper">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
@@ -124,6 +125,7 @@
     </style>
 
     <style name="wallgallery" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowOptOutEdgeToEdgeEnforcement" tools:targetApi="35">true</item>
         <item name="colorPrimary">@color/wallgallerybg</item>
         <item name="colorAccent">@color/accent</item>
         <item name="android:windowBackground">@color/wallgallerybg</item>
@@ -132,12 +134,14 @@
     </style>
 
     <style name="wallprev" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowOptOutEdgeToEdgeEnforcement" tools:targetApi="35">true</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:fontFamily">@font/posidon_sans</item>
     </style>
 
     <style name="tutorial" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowOptOutEdgeToEdgeEnforcement" tools:targetApi="35">true</item>
         <item name="colorPrimary">@color/wallgallerybg</item>
         <item name="android:statusBarColor">@color/tutorialbg</item>
         <item name="android:navigationBarColor">@color/cardbg</item>
@@ -156,6 +160,7 @@
     </style>
 
     <style name="floatingScreen" parent="Theme.AppCompat">
+        <item name="android:windowOptOutEdgeToEdgeEnforcement" tools:targetApi="35">true</item>
         <item name="android:windowFrame">@null</item>
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>

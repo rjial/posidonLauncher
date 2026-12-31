@@ -25,6 +25,7 @@ import posidon.android.conveniencelib.Device
 import posidon.android.conveniencelib.dp
 import posidon.launcher.R
 import posidon.launcher.storage.Settings
+import posidon.launcher.tools.sendAllowingActivityStart
 
 class MusicCard : CardView, FeedSection {
 
@@ -142,7 +143,7 @@ class MusicCard : CardView, FeedSection {
 
     fun updateTrack(color: Int, title: CharSequence?, subtitle: CharSequence?, icon: Drawable, contentIntent: PendingIntent?) {
         setOnClickListener {
-            contentIntent?.send()
+            contentIntent?.sendAllowingActivityStart()
         }
         musicCardImage.setImageDrawable(icon)
         musicCardTrackTitle.apply {

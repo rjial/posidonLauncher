@@ -3,6 +3,7 @@ package posidon.launcher.feed.notifications
 import android.app.Notification
 import android.app.PendingIntent
 import android.graphics.drawable.Drawable
+import posidon.launcher.tools.sendAllowingActivityStart
 
 class NotificationItem(
     val title: CharSequence?,
@@ -20,7 +21,7 @@ class NotificationItem(
 ) {
     fun open() {
         try {
-            contentIntent?.send()
+            contentIntent?.sendAllowingActivityStart()
             if (autoCancel) cancel()
         }
         catch (e: Exception) {

@@ -14,6 +14,7 @@ import posidon.launcher.drawable.FastColorDrawable
 import posidon.launcher.storage.Settings
 import posidon.launcher.tools.Tools
 import posidon.launcher.tools.theme.applyFontSetting
+import posidon.launcher.view.setting.SwitchSettingView
 
 class CustomSearch : AppCompatActivity() {
 
@@ -24,6 +25,9 @@ class CustomSearch : AppCompatActivity() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) window.setDecorFitsSystemWindows(false)
         else window.setFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS, WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS)
         findViewById<View>(R.id.settings).setPadding(0, 0, 0, Tools.navbarHeight)
+        findViewById<SwitchSettingView>(R.id.searchBlur).onCheckedChange = {
+            if (it && !Tools.hasWallpaperAccess(this)) Tools.requestWallpaperAccess(this)
+        }
         window.setBackgroundDrawable(FastColorDrawable(Global.getBlackAccent()))
 
         TextViewCompat.setCompoundDrawableTintList(findViewById(R.id.hint_label), ColorStateList.valueOf(Global.getPastelAccent()))

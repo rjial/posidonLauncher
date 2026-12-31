@@ -87,8 +87,8 @@ class Tutorial : AppCompatActivity() {
     }
 
     fun grantStorageAccess(v: View) {
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE), 0)
+        if (!Tools.hasWallpaperAccess(this)) {
+            Tools.requestWallpaperAccess(this)
             checkDone()
         } else
             Toast.makeText(this, "Storage access already granted", Toast.LENGTH_LONG).show()

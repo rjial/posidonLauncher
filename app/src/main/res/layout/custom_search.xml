@@ -250,6 +250,7 @@
                     android:layout_height="wrap_content"
                     app:label="@string/blur"
                     app:key="search:blur"
+                    android:id="@+id/searchBlur"
                     app:def="true"/>
                 <posidon.launcher.view.setting.NumberBarSettingView
                     style="@style/settingsEntry"
