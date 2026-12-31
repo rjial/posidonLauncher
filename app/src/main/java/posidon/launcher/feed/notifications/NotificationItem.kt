@@ -18,6 +18,7 @@ class NotificationItem(
     val progress: Int,
     val max: Int,
     val autoCancel: Boolean,
+    val postTime: Long,
 ) {
     fun open() {
         try {

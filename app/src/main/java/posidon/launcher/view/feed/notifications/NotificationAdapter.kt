@@ -9,9 +9,11 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.ViewStub
 import android.view.inputmethod.InputMethodManager
 import android.widget.*
 import androidx.core.content.ContextCompat.getSystemService
+import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import posidon.android.conveniencelib.Colors
 import posidon.android.conveniencelib.dp
@@ -29,6 +31,13 @@ import posidon.launcher.view.feed.notifications.viewHolders.NotificationViewHold
 class NotificationAdapter : RecyclerView.Adapter<NotificationViewHolder>() {
 
     private var groups = ArrayList<ArrayList<NotificationItem>>()
+
+    /**
+     * Copy of what's on the screen, because [groups] can be modified when swiping notifications away
+     */
+    private var shownGroups: List<List<NotificationItem>> = emptyList()
+
+    private var shouldRebindAll = false
 
     override fun getItemCount() = groups.size
 
@@ -62,6 +71,7 @@ class NotificationAdapter : RecyclerView.Adapter<NotificationViewHolder>() {
         val context = holder.view.context
         val group = groups[i]
         holder.linearLayout.removeAllViews()
+        holder.card.reset()
         for (notificationI in group.indices) {
             val notification = group[notificationI]
             val retView: View
@@ -70,6 +80,7 @@ class NotificationAdapter : RecyclerView.Adapter<NotificationViewHolder>() {
                     Home.instance.runOnUiThread {
                         val iter = group.iterator()
                         for (n in iter) n.cancel()
+                        invalidate()
                     }
                 }
                 retView = LayoutInflater.from(context).inflate(R.layout.notification_normal_summary, null)
@@ -126,6 +137,7 @@ class NotificationAdapter : RecyclerView.Adapter<NotificationViewHolder>() {
                         notification.cancel()
                     }
                     catch (e: Exception) { e.printStackTrace() }
+                    invalidate()
                     NotificationService.update()
                 }.apply {
                     val bg = Settings["notif:card_swipe_bg_color", 0x880d0e0f.toInt()]
@@ -154,7 +166,7 @@ class NotificationAdapter : RecyclerView.Adapter<NotificationViewHolder>() {
                                 val oldInputs = action.remoteInputs
                                 if (oldInputs != null) {
                                     v1.findViewById<View>(R.id.bottomSeparator).visibility = View.VISIBLE
-                                    v1.findViewById<View>(R.id.reply).apply lin@ {
+                                    v1.findViewById<View>(R.id.reply).let { if (it is ViewStub) it.inflate() else it }.apply lin@ {
                                         visibility = View.VISIBLE
                                         val imm = getSystemService(context, InputMethodManager::class.java)!!
                                         val textArea = findViewById<EditText>(R.id.replyText).apply {
@@ -234,7 +246,30 @@ class NotificationAdapter : RecyclerView.Adapter<NotificationViewHolder>() {
     }
 
     fun update(groups: ArrayList<ArrayList<NotificationItem>>) {
+        val oldGroups = shownGroups
+        val newGroups = groups.map { it.toList() }
         this.groups = groups
-        notifyDataSetChanged()
+        shownGroups = newGroups
+        if (shouldRebindAll) {
+            shouldRebindAll = false
+            notifyDataSetChanged()
+            return
+        }
+        DiffUtil.calculateDiff(object : DiffUtil.Callback() {
+            override fun getOldListSize() = oldGroups.size
+            override fun getNewListSize() = newGroups.size
+            override fun areItemsTheSame(old: Int, new: Int) =
+                oldGroups[old].firstOrNull()?.key == newGroups[new].firstOrNull()?.key
+            override fun areContentsTheSame(old: Int, new: Int): Boolean {
+                val a = oldGroups[old]
+                val b = newGroups[new]
+                return a.size == b.size && a.indices.all { a[it].key == b[it].key && a[it].postTime == b[it].postTime }
+            }
+        }).dispatchUpdatesTo(this)
     }
+
+    /**
+     * Makes the next update rebuild every notification, instead of just the ones that changed
+     */
+    fun invalidate() { shouldRebindAll = true }
 }

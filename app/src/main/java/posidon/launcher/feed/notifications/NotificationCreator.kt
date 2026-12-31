@@ -123,6 +123,7 @@ object NotificationCreator {
             progress = if (intermediate) -2 else progress,
             max = if (intermediate) 0 else maxProgress,
             autoCancel = autoCancel,
+            postTime = notification.postTime,
         )
     }
 }

@@ -37,6 +37,7 @@ class NotificationCards : LinearLayout, FeedSection {
         isNestedScrollingEnabled = false
         layoutManager = LinearLayoutManager(context)
         adapter = notificationAdapter
+        itemAnimator = null
     }
 
 
@@ -153,6 +154,7 @@ class NotificationCards : LinearLayout, FeedSection {
     }
 
     override fun updateTheme(activity: Activity) {
+        notificationAdapter.invalidate()
         val marginX = dp(Settings["feed:card_margin_x", 16]).toInt()
         val marginY = dp(Settings["feed:card_margin_y", 9]).toInt()
         (parentNotification.layoutParams as LayoutParams).apply {

@@ -8,6 +8,8 @@ import android.content.res.ColorStateList
 import android.graphics.drawable.Drawable
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.os.UserHandle
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
@@ -23,6 +25,7 @@ import posidon.launcher.storage.Settings
 import posidon.launcher.tools.Tools
 import java.lang.ref.WeakReference
 import java.util.*
+import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.locks.ReentrantLock
 import kotlin.concurrent.thread
 import kotlin.concurrent.withLock
@@ -31,12 +34,14 @@ class NotificationService : NotificationListenerService() {
 
     init {
         update = {
-            if (!Settings["search:asHome", false]) {
-                try {
-                    loadNotifications(activeNotifications)
-                } catch (e: Exception) {
-                    loadNotifications(null)
-                }
+            if (!Settings["search:asHome", false] && !isUpdateScheduled.getAndSet(true)) {
+                // Events often come in bursts, so they're handled together
+                handler.postDelayed({
+                    isUpdateScheduled.set(false)
+                    thread(isDaemon = true) {
+                        loadNotifications(try { activeNotifications } catch (e: Exception) { null })
+                    }
+                }, UPDATE_DELAY)
             }
         }
     }
@@ -60,7 +65,7 @@ class NotificationService : NotificationListenerService() {
     override fun onNotificationChannelModified(pkg: String, u: UserHandle, c: NotificationChannel, modifType: Int) = update()
     override fun onNotificationChannelGroupModified(pkg: String, u: UserHandle, g: NotificationChannelGroup, modifType: Int) = update()
 
-    private fun loadNotifications(notifications: Array<StatusBarNotification>?) = thread (isDaemon = true) {
+    private fun loadNotifications(notifications: Array<StatusBarNotification>?) {
 
         Settings.init(applicationContext)
 
@@ -221,6 +226,9 @@ class NotificationService : NotificationListenerService() {
         var onUpdate = {}
 
 		var notificationsAmount = 0
+        private const val UPDATE_DELAY = 150L
+        private val isUpdateScheduled = AtomicBoolean(false)
+        private val handler = Handler(Looper.getMainLooper())
         private val lock = ReentrantLock()
 
         var update = {}
