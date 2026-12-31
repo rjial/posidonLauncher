@@ -83,6 +83,7 @@
     <string name="rounded_square">Закругленные квадратные</string>
     <string name="circle">Круглые</string>
     <string name="accent_color">Цвет акцента</string>
+    <string name="color_set_by_material_you">Этот цвет задаётся Material You</string>
     <string name="animated">Анимированные</string>
     <string name="generate_adaptive_icons">Создавать адаптивные иконки</string>
     <string name="in_dock">В док-баре</string>

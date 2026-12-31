@@ -26,9 +26,11 @@ import posidon.launcher.storage.Settings
 import posidon.launcher.tools.Tools
 import posidon.launcher.tools.theme.Fonts
 import posidon.launcher.tools.theme.Icons
+import posidon.launcher.tools.theme.Monet
 import posidon.launcher.tools.theme.applyFontSetting
 import posidon.launcher.view.Spinner
 import posidon.launcher.view.setting.ColorSettingView
+import posidon.launcher.view.setting.SwitchSettingView
 
 
 class CustomTheme : AppCompatActivity() {
@@ -109,6 +111,14 @@ class CustomTheme : AppCompatActivity() {
                     Home.instance.applyFontSetting()
                 }
             }.show()
+        }
+
+        findViewById<SwitchSettingView>(R.id.monetSetting).apply {
+            visibility = if (Monet.isAvailable) View.VISIBLE else View.GONE
+            onCheckedChange = {
+                Monet.update(this@CustomTheme)
+                recreate()
+            }
         }
 
         findViewById<ColorSettingView>(R.id.accentColorSetting).onSelected = {

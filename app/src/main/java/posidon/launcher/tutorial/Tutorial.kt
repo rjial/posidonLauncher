@@ -20,13 +20,14 @@ import posidon.launcher.customizations.IconPackPicker
 import posidon.launcher.feed.news.chooser.FeedChooser
 import posidon.launcher.storage.Settings
 import posidon.launcher.tools.Tools
+import posidon.launcher.tools.theme.Monet
 import java.io.FileNotFoundException
 import java.lang.ref.WeakReference
 
 
 class Tutorial : AppCompatActivity() {
 
-    private val styleButtons = intArrayOf(R.id.stylepixel, R.id.styleoneui, R.id.styleios, R.id.styleposidon)
+    private val styleButtons = intArrayOf(R.id.stylepixel, R.id.styleoneui, R.id.styleios, R.id.styleposidon, R.id.stylemonet)
     private var selectedStyle = -1
     private var done = false
 
@@ -35,6 +36,7 @@ class Tutorial : AppCompatActivity() {
         setContentView(R.layout.tutorial1)
         Tools.appContextReference = WeakReference(applicationContext)
         Settings.init(applicationContext)
+        if (!Monet.isAvailable) findViewById<View>(R.id.stylemonet).visibility = View.GONE
         for (i in styleButtons.indices) {
             findViewById<View>(styleButtons[i]).setOnClickListener {
                 if (selectedStyle != -1) {
@@ -104,8 +106,9 @@ class Tutorial : AppCompatActivity() {
 
     fun done1(v: View) {
         if (done) Settings.apply {
+            putNotSave(Monet.KEY, selectedStyle == 4)
             when (selectedStyle) {
-                0 -> { // Pixel
+                0, 4 -> { // Pixel / Material You (only differs in colors)
                     putNotSave("accent", 0x4285F4)
                     putNotSave("icshape", 1)
                     putNotSave("reshapeicons", true)
@@ -215,7 +218,7 @@ class Tutorial : AppCompatActivity() {
                     putNotSave("icon:background", 0xffffffff.toInt())
                     apply()
                 }
-                4 -> {
+                styleButtons.size -> {
                     val intent = Intent()
                     intent.action = Intent.ACTION_OPEN_DOCUMENT
                     intent.addCategory(Intent.CATEGORY_OPENABLE)

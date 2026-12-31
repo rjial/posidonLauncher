@@ -83,6 +83,7 @@
     <string name="rounded_square">Quadrato arrotondato</string>
     <string name="circle">Cerchio</string>
     <string name="accent_color">Colore accento</string>
+    <string name="color_set_by_material_you">Questo colore è impostato da Material You</string>
     <string name="animated">Animato</string>
     <string name="generate_adaptive_icons">Genera icone adattive</string>
     <string name="in_dock">Nel dock</string>

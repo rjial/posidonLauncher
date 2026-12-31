@@ -28,6 +28,18 @@
                 android:gravity="center_horizontal"
                 android:padding="10dp">
                 <TextView
+                    android:id="@+id/stylemonet"
+                    android:layout_width="256dp"
+                    android:layout_height="wrap_content"
+                    android:minWidth="64dp"
+                    android:gravity="center_horizontal"
+                    android:background="@drawable/button_bg_round"
+                    android:padding="16dp"
+                    android:textSize="16sp"
+                    android:layout_margin="8dp"
+                    android:textColor="#dddddd"
+                    android:text="@string/material_you"/>
+                <TextView
                     android:id="@+id/stylepixel"
                     android:layout_width="256dp"
                     android:layout_height="wrap_content"

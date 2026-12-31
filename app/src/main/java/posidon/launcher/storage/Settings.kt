@@ -23,6 +23,12 @@ object Settings {
     private lateinit var lists: HashMap<String, ArrayList<String>>
     private lateinit var context: WeakReference<Context>
 
+    /**
+     * Colors that are used instead of the saved ones, these don't get written to storage
+     */
+    @Volatile
+    var colorOverrides: Map<String, Int> = emptyMap()
+
     private var isInitialized: Boolean = false
 
     inline operator fun set(key: String, value: Int) {
@@ -93,6 +99,7 @@ object Settings {
 
 
     fun getInt(key: String): Int? {
+        colorOverrides[key]?.let { return it }
         lock.lock()
         return ints[key].also { lock.unlock() }
     }

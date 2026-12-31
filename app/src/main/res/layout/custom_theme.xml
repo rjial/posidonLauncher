@@ -49,6 +49,15 @@
                         android:layout_width="wrap_content"
                         android:text="@string/sans_serif"/>
                 </LinearLayout>
+                <posidon.launcher.view.setting.SwitchSettingView
+                    style="@style/settingsEntry"
+                    android:id="@+id/monetSetting"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:drawable="@drawable/ic_color_dropper"
+                    app:label="@string/material_you"
+                    app:key="theme:monet"
+                    app:def="false"/>
                 <posidon.launcher.view.setting.ColorSettingView
                     style="@style/settingsEntry"
                     android:id="@+id/accentColorSetting"

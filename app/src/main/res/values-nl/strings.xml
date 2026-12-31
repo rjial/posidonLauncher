@@ -83,6 +83,7 @@
     <string name="rounded_square">Afgerond vierkant</string>
     <string name="circle">Cirkel</string>
     <string name="accent_color">Accentkleur</string>
+    <string name="color_set_by_material_you">Deze kleur wordt bepaald door Material You</string>
     <string name="animated">Animatie</string>
     <string name="generate_adaptive_icons">Aanpasbare pictogrammen genereren</string>
     <string name="in_dock">Op dock</string>

@@ -5,6 +5,7 @@ import android.content.res.ColorStateList
 import android.graphics.Color
 import android.util.AttributeSet
 import android.view.View
+import android.widget.Toast
 import androidx.core.widget.TextViewCompat
 import posidon.android.conveniencelib.dp
 import posidon.launcher.R
@@ -46,7 +47,13 @@ class ColorSettingView : IntSettingView {
         } else {
             ColorTools::pickColorNoAlpha
         }
+        val isOverridden = key in Settings.colorOverrides
+        if (isOverridden) alpha = 0.5f
         setOnClickListener {
+            if (isOverridden) {
+                Toast.makeText(context, R.string.color_set_by_material_you, Toast.LENGTH_LONG).show()
+                return@setOnClickListener
+            }
             val c = Settings[key, default]
             pickColor(context, if (hasAlpha) c else c and 0xffffff) {
                 val color = if (hasAlpha) it else it or -0x1000000

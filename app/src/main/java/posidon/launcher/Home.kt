@@ -30,6 +30,7 @@ import posidon.launcher.search.SearchActivity
 import posidon.launcher.storage.Settings
 import posidon.launcher.tools.*
 import posidon.launcher.tools.Tools.updateNavbarHeight
+import posidon.launcher.tools.theme.Monet
 import posidon.launcher.tools.theme.applyFontSetting
 import posidon.launcher.tutorial.WelcomeActivity
 import posidon.launcher.view.ResizableLayout
@@ -86,6 +87,7 @@ class Home : AppCompatActivity() {
             exitProcess(0)
         }
         Global.accentColor = Settings["accent", 0x1155ff] or -0x1000000
+        Monet.update(this)
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             window.setDecorFitsSystemWindows(false)
@@ -237,6 +239,7 @@ class Home : AppCompatActivity() {
     }
 
     private fun onUpdate() {
+        Monet.update(this)
         if (!Settings["search:asHome", false]) {
             val tmp = Tools.navbarHeight
             updateNavbarHeight(this)

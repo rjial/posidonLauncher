@@ -82,6 +82,7 @@
     <string name="rounded_square">Rounded square</string>
     <string name="circle">Circle</string>
     <string name="accent_color">Accent color</string>
+    <string name="color_set_by_material_you">This color is set by Material You</string>
     <string name="animated">Animated</string>
     <string name="generate_adaptive_icons">Generate adaptive icons</string>
     <string name="in_dock">In dock</string>
